@@ -1,8 +1,8 @@
 {
   lib,
-  stdenvNoCC
+  stdenv,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "app";
   version = "0.1.0";
 

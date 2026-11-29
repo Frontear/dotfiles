@@ -2,9 +2,11 @@
   lib,
   rustPlatform,
 }:
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "app";
-  version = "0.1.0";
+let
+  meta = lib.importTOML ../../app/Cargo.toml;
+in rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "${meta.package.name}";
+  version = "${meta.package.version}";
 
   src = with lib.fileset; toSource {
     root = ../../app;

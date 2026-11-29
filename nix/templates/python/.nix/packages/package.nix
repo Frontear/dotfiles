@@ -2,9 +2,11 @@
   lib,
   python3Packages,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "app";
-  version = "0.1.0";
+let
+  meta = lib.importTOML ../../app/pyproject.toml;
+in python3Packages.buildPythonApplication (finalAttrs: {
+  pname = "${meta.project.name}";
+  version = "${meta.project.version}";
 
   src = with lib.fileset; toSource {
     root = ../../app;
