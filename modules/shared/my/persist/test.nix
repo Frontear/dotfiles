@@ -72,21 +72,35 @@
         }];
       };
     };
+
+    # Give the testScript a source of truth to iterate over.
+    environment.etc."persist-toplevel.json".text = lib.toJSON config.my.persist.toplevel;
   };
 
   testScript = ''
-    # TODO: can I populate this from the configuration?
-    # TODO: should I check `/etc/machine-id`, `/var/log`, and the other defaults?
-    toplevel = [
-      ("/foo", "/nix/persist/shared/foo"),
-      ("/bar", "/nix/persist/shared/bar"),
-      ("/home/frontear/foo", "/nix/persist/unique/default/home/frontear/foo"),
-      ("/home/frontear/bar", "/nix/persist/unique/default/home/frontear/bar"),
-    ]
+    import json
 
     machine.start()
     machine.wait_for_unit("default.target")
     machine.wait_for_unit("home-manager-frontear.service")
+
+    toplevel = []
+    data = json.loads(machine.succeed("cat /etc/persist-toplevel.json"))
+    for pair in data:
+      toplevel.append((pair["dst"], pair["src"]))
+
+    # NOTE: keep these in sync with the VM configuration.
+    nixos = [
+      # (dst, src, type)
+      ("/foo", "/nix/persist/shared/foo", "d"),
+      ("/bar", "/nix/persist/shared/bar", "f"),
+    ]
+
+    home_manager = [
+      # (dst, src, type)
+      ("/home/frontear/foo", "/nix/persist/unique/default/home/frontear/foo", "d"),
+      ("/home/frontear/bar", "/nix/persist/unique/default/home/frontear/bar", "f"),
+    ]
 
     with subtest("check filesystems for correct setup"):
       machine.succeed("findmnt -nt tmpfs /")
@@ -104,11 +118,17 @@
         machine.fail(f"mountpoint -q {dst}")
 
     with subtest("create files to persist"):
-      # TODO: can I read configuration for directories/files here?
-      machine.succeed("mkdir -p /foo && echo Hello > /foo/hello.txt")
-      machine.succeed("echo Hello > /bar")
-      machine.succeed("su -- frontear -c 'mkdir -p ~/foo && echo Hello > ~/foo/hello.txt'")
-      machine.succeed("su -- frontear -c 'echo Hello > ~/bar'")
+      for dst, _, type in nixos:
+        if type == "d":
+          machine.succeed(f"mkdir -p {dst} && echo Hello > {dst}/hello.txt")
+        elif type == "f":
+          machine.succeed(f"mkdir -p $(dirname {dst}) && echo Hello > {dst}")
+
+      for dst, _, type in home_manager:
+        if type == "d":
+          machine.succeed(f"su -- frontear -c 'mkdir -p {dst} && echo Hello > {dst}/hello.txt'")
+        elif type == "f":
+          machine.succeed(f"su -- frontear -c 'mkdir -p $(dirname {dst}) && echo Hello > {dst}'")
 
     machine.shutdown()
 
@@ -118,15 +138,26 @@
 
     with subtest("check persisted paths exist and are mounted"):
       for dst, src in toplevel:
-        machine.succeed(f"test -e {src}")
-        machine.succeed(f"mountpoint -q {dst}")
+        # If a 'src' doesn't exist, it means it wasn't created for the copy
+        # service. For the controlled VM-specific entries we guarantee they
+        # exist, but for the other files that my.persist has declared, we do
+        # not guarantee them. Here, we should check if the path exists, and if
+        # it does, then it should be mounted. Otherwise, if it doesn't exist,
+        # then it's fine.
+        machine.succeed(f"(test ! -e {src}) || (test -e {src} && mountpoint -q {dst})")
 
     with subtest("check data was copied correctly"):
-      # TODO: read from configuration maybe? At least for paths.
-      machine.succeed("grep -qx Hello /foo/hello.txt")
-      machine.succeed("grep -qx Hello /bar")
-      machine.succeed("su -- frontear -c 'grep -qx Hello ~/foo/hello.txt'")
-      machine.succeed("su -- frontear -c 'grep -qx Hello ~/bar'")
+      for dst, _, type in nixos:
+        if type == "d":
+          machine.succeed(f"grep -qx Hello {dst}/hello.txt")
+        elif type == "f":
+          machine.succeed(f"grep -qx Hello {dst}")
+
+      for dst, _, type in home_manager:
+        if type == "d":
+          machine.succeed(f"su -- frontear -c 'grep -qx Hello {dst}/hello.txt'")
+        elif type == "f":
+          machine.succeed(f"su -- frontear -c 'grep -qx Hello {dst}'")
 
     # TODO: add permission checks?
   '';
