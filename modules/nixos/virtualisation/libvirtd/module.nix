@@ -8,6 +8,12 @@ let
   cfg = config.virtualisation.libvirtd;
 in {
   config = lib.mkIf cfg.enable {
+    my.persist.directories = [{
+      # TOOD: is the entire directory necessary?
+      path = "/var/lib/libvirt";
+      unique = true;
+    }];
+
     # Allow VMs to redirect USB devices.
     virtualisation.spiceUSBRedirection.enable = true;
 
