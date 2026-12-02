@@ -101,7 +101,6 @@ in {
           debugger-on-trace = true;
           # debugger-on-warn = true;
           download-attempts = 5;
-          # download-speed = 5 * 1000; # TODO: determine a better value
 
           # It's useful to know when a substitute is failing!
           # Can use `--fallback` on the CLI when needed.
@@ -110,8 +109,6 @@ in {
           # Improve the chances of the store surviving a random crash.
           fsync-metadata = true;
           # fsync-store-paths = true; TODO: not on Lix
-
-          # http-connections = 10; # TODO: determine a better value
 
           # Keeping these is very useful for development.
           keep-build-log = true;
@@ -132,7 +129,6 @@ in {
           sandbox-fallback = false;
 
           show-trace = true;
-          # stalled-download-timeout = 30; # TODO: determine a better value
           # This option would force a `sync()` syscall after registering paths
           # to the SQLite DB. It ended up adding a ridiculous amount of time
           # to normal evaluation because each new `.drv` file needed to be
