@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ./nixosModules.nix
     ./templates.nix
   ];
 
