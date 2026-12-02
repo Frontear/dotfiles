@@ -40,6 +40,9 @@ fn main() -> Result<(), Box<dyn Error>> {
   let mut src_acc = PathBuf::from(&args[1]); // sourceRoot
   let mut dst_acc = PathBuf::from(&args[2]); // targetRoot
 
+  // Ensure that the targetRoot actually exists.
+  fs::create_dir_all(&dst_acc)?;
+
   // iteratively accumulate final path onto the roots.
   // all the while, synchronise permissions.
   for parent in Path::new(&args[3]).iter().skip(1) {
