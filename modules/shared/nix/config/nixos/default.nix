@@ -96,7 +96,7 @@ in {
           builders-use-substitutes = true;
 
           connect-timeout = 5;
-          cores = 2; # cores *per* derivation (that support parallel builds)
+          cores = 0; # cores *per* derivation, (0 = all cores)
 
           debugger-on-trace = true;
           # debugger-on-warn = true;
