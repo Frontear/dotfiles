@@ -133,7 +133,26 @@ in {
 
           show-trace = true;
           # stalled-download-timeout = 30; # TODO: determine a better value
-          sync-before-registering = true; # TODO: needed with fsync options?
+          # This option would force a `sync()` syscall after registering paths
+          # to the SQLite DB. It ended up adding a ridiculous amount of time
+          # to normal evaluation because each new `.drv` file needed to be
+          # synced to the disk. Setting it to false literally shaved eval time
+          # from 2min to 15s.
+          #
+          # Unfortunately, this setting did have a real purpose. If the power
+          # in between a SQLite DB update and the path fails to write to the
+          # disk, the DB would be in a broken state and IIRC, cannot be fixed
+          # without a full reinstall. To be fair, in the majority of situations
+          # this would never be a real issue, but I had originally enabled it
+          # on the possibility that it'll be a problem.
+          #
+          # Upstream Nix has an option called `fsync-store-paths`. This one was
+          # supposed to be a cheaper alternative to `sync-before-registering`.
+          # Unfortunately, it's not on Lix. No idea if there's any plans for it
+          # either.
+          #
+          # Weighing between the risks, I much prefer faster evaluation.
+          sync-before-registering = false;
 
           trace-verbose = true;
           trusted-users = [
