@@ -28,5 +28,11 @@ in {
         ];
       };
     };
+
+    # Autostart the default network. Identical to `virsh net-autostart default`
+    systemd.tmpfiles.rules = [
+      "d /var/lib/libvirt/qemu/networks/autostart 0755  root root - -"
+      "L+ /var/lib/libvirt/qemu/networks/autostart/default.xml - - - - /var/lib/libvirt/qemu/networks/default.xml"
+    ];
   };
 }
