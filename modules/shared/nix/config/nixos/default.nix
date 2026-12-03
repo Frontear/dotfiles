@@ -50,12 +50,6 @@ in {
         MemoryHigh = "75%";
         MemorySwapMax = "75%";
       };
-
-      # TODO: determine the usefulness of these
-      # from: https://github.com/nix-community/servos/blob/c98d0acb7c447a85f9f3d751321e9012ea21e8e1/nixos/common/nix.nix
-      nix.daemonCPUSchedPolicy = "batch";
-      nix.daemonIOSchedClass = "idle";
-      nix.daemonIOSchedPriority = 7;
     }
     {
       # Configure nixpkgs with some sane defaults that will
