@@ -59,7 +59,7 @@ Declarative and reproducible configuration for my systems, powered by NixOS ‚ùÑÔ
     ```console
     $ mount -t tmpfs -o mode=0755,noatime,noswap,size=1G tmpfs /mnt --mkdir
     $ mount -o dmask=0022,fmask=0022,noatime /dev/disk/by-partlabel/boot /mnt/boot --mkdir
-    $ mount -o compress=zstd:15,noatime /dev/mapper/crypted /mnt/nix --mkdir
+    $ mount -o compress=zstd:3,noatime /dev/mapper/crypted /mnt/nix --mkdir
     ```
 
 5. Install configuration to target root in `/mnt`:

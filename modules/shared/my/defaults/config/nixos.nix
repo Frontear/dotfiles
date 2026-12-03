@@ -44,7 +44,7 @@ in {
         "/nix" = {
           device = "/dev/mapper/crypted";
           fsType = "btrfs";
-          options = [ "noatime" "compress=zstd:15" ];
+          options = [ "noatime" "compress=zstd:3" ];
         };
       };
 
