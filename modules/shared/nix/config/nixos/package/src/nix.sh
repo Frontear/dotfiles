@@ -4,6 +4,11 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+# Force the evaluator to allocate a bigger chunk of memory up front, so that it
+# doesn't have to constantly resize itself during evaluation. This leads to
+# faster evaluation since memory expansion doesn't happen as much.
+export GC_INITIAL_HEAP_SIZE="${GC_INITIAL_HEAP_SIZE:-4G}"
+
 origArgs=("$@")
 newArgs=()
 
