@@ -1,6 +1,6 @@
 use std::io::Write;
 use std::os::unix::fs::MetadataExt;
-use std::process::Command;
+use std::process::{Command, Output};
 
 use anyhow::{Context, Result};
 use env_logger::Builder;
@@ -23,13 +23,13 @@ pub fn is_root() -> bool {
     .is_ok_and(|x| x.uid() == 0);
 }
 
-pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<()> {
+pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<Option<Output>> {
   let command = format!("{} {}", cmd, cmd_args.join(" "));
 
   if args.dry_run {
-    println!("$ {}", command);
+    log::info!("Executing command '{}'", command);
 
-    return Ok(());
+    return Ok(None);
   }
 
   let process = Command::new(cmd)
@@ -38,11 +38,25 @@ pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<()> {
     .with_context(|| format!("Failed to run command '{}'", command))?;
 
   if args.verbose || !process.status.success() {
-    std::io::stderr().write_all(&process.stderr)?;
-    std::io::stdout().write_all(&process.stdout)?;
+    // Remove any trailing new lines from the full output.
+    // We will re-add them when writing out with `writeln!()``
+    let stderr = str::from_utf8(&process.stderr)?
+      .trim();
+    let stdout = str::from_utf8(&process.stdout)?
+      .trim();
+
+    // Intentional two-space gap from the beginning to make it visually
+    // distinct from the program's logging.
+    for line in stderr.lines() {
+      writeln!(std::io::stderr(), "  [{}/STDERR]: {}", cmd, line)?;
+    }
+
+    for line in stdout.lines() {
+      writeln!(std::io::stdout(), "  [{}/STDOUT]: {}", cmd, line)?;
+    }
   }
 
   anyhow::ensure!(process.status.success(), "Command '{}' exited with status code {}", command, process.status);
 
-  return Ok(());
+  return Ok(Some(process));
 }

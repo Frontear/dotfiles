@@ -1,6 +1,4 @@
 use std::fs;
-use std::io::Write;
-use std::process::Command;
 
 use anyhow::{ Context, Result };
 use log::{ debug, info };
@@ -84,43 +82,26 @@ fn clean_generations(args: &CommonArgs) -> Result<()> {
 fn clean_store(args: &CommonArgs) -> Result<()> {
   info!("Cleaning up the Nix store");
 
-  // TODO: de-duplicate from utils::run
-  if args.dry_run {
-    println!("$ nix-collect-garbage -d");
+  if let Some(process) = utils::run(args, "nix-collect-garbage", &[ "-d" ])? {
+    let report = str::from_utf8(&process.stderr)?
+      .lines()
+      .rev()
+      .find(|x| x.contains("store paths deleted"))
+      .context("Failed to parse 'store paths deleted' line from `nix-collect-garbage -d`")?
+      // Full line from Nix is formatted as follows:
+      //
+      // <num> store paths deleted, <size> freed
+      .split_once(", ")
+      .context("Failed to parse size line from `nix-collect-garbage -d`")?
+      .1
+      .strip_suffix(" freed")
+      .context("Failed to extract size from `nix-collect-garbage -d`")?
+      // The matches from before should already be removing all the
+      // surrounding whitespace, but just in case, let's do it explicitly.
+      .trim();
 
-    return Ok(());
+    info!("Freed {}", report);
   }
-
-  let process = Command::new("nix-collect-garbage")
-    .arg("-d")
-    .output()
-    .context("Failed to run 'nix-collect-garbage -d'")?;
-
-  if args.verbose || !process.status.success() {
-    std::io::stderr().write_all(&process.stderr)?;
-    std::io::stdout().write_all(&process.stdout)?;
-  }
-
-  anyhow::ensure!(process.status.success(), "Command 'nix-collect-garbage -d' exited with status code {}", process.status);
-
-  let report = str::from_utf8(&process.stderr)?
-    .lines()
-    .rev()
-    .find(|x| x.contains("store paths deleted"))
-    .context("Failed to parse 'store paths deleted' line from `nix-collect-garbage -d`")?
-    // Full line from Nix is formatted as follows:
-    //
-    // <num> store paths deleted, <size> freed
-    .split_once(", ")
-    .context("Failed to parse size line from `nix-collect-garbage -d`")?
-    .1
-    .strip_suffix(" freed")
-    .context("Failed to extract size from `nix-collect-garbage -d`")?
-    // The matches from before should already be removing all the
-    // surrounding whitespace, but just in case, let's do it explicitly.
-    .trim();
-
-  info!("Freed {}", report);
 
   return Ok(());
 }
