@@ -1,4 +1,6 @@
 use std::fs;
+use std::io::Write;
+use std::process::Command;
 
 use anyhow::{ Context, Result };
 use log::{ debug, info };
@@ -82,15 +84,24 @@ fn clean_generations(args: &CommonArgs) -> Result<()> {
 fn clean_store(args: &CommonArgs) -> Result<()> {
   info!("Cleaning up the Nix store");
 
+  // TODO: de-duplicate from utils::run
   if args.dry_run {
     println!("$ nix-collect-garbage -d");
 
     return Ok(());
   }
 
-  let process = std::process::Command::new("nix-collect-garbage")
+  let process = Command::new("nix-collect-garbage")
     .arg("-d")
-    .output()?;
+    .output()
+    .context("Failed to run 'nix-collect-garbage -d'")?;
+
+  if args.verbose || !process.status.success() {
+    std::io::stderr().write_all(&process.stderr)?;
+    std::io::stdout().write_all(&process.stdout)?;
+  }
+
+  anyhow::ensure!(process.status.success(), "Command 'nix-collect-garbage -d' exited with status code {}", process.status);
 
   let report = str::from_utf8(&process.stderr)?
     .lines()
