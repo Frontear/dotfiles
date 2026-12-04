@@ -13,8 +13,8 @@
         self'.packages
         |> lib.attrVals [
           "nix-benchmark"
-          "update-dotfiles"
           "nixos-utils"
+          "update-dotfiles"
         ];
     };
   };
