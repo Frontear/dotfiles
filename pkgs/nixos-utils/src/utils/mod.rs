@@ -38,7 +38,7 @@ pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<()> {
     .with_context(|| format!("Failed to run command '{}'", command))?;
 
   if args.verbose || !process.status.success() {
-    std::io::stderr().write_all(&process.stdout)?;
+    std::io::stderr().write_all(&process.stderr)?;
     std::io::stdout().write_all(&process.stdout)?;
   }
 
