@@ -4,6 +4,11 @@
   ...
 }:
 {
+  imports = [
+    ./nixosModules.nix
+    ./templates.nix
+  ];
+
   perSystem = { self', pkgs, ... }: {
     checks = {
       devShells = (pkgs.linkFarm "all-devShells" (

@@ -1,5 +1,6 @@
 {
   imports = [
-    ./mounts.nix
+    ./easyeffects.nix
+    ./virt-manager.nix
   ];
 }

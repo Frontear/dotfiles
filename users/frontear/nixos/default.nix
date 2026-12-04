@@ -19,7 +19,7 @@ in {
 
       extraGroups = [ "wheel" ] ++
         (optional config.networking.networkmanager.enable "networkmanager") ++
-        (optional config.programs.virt-manager.enable "libvirtd");
+        (optional config.virtualisation.libvirtd.enable "libvirtd");
     };
 
     # Allow my user to control the OpenRazer daemon.
