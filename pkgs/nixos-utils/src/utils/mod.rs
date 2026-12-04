@@ -25,11 +25,15 @@ pub fn is_root() -> bool {
 
 pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<Option<Output>> {
   let command = format!("{} {}", cmd, cmd_args.join(" "));
+  let level = if args.dry_run { log::Level::Info } else { log::Level::Debug };
 
-  if args.dry_run {
-    log::info!("Executing command '{}'", command);
+  if args.verbose || args.dry_run {
+    log::log!(level, "Executing command '{}'", command);
 
-    return Ok(None);
+    // Do not actually do anything when dry_run is specified.
+    if args.dry_run {
+      return Ok(None);
+    }
   }
 
   let process = Command::new(cmd)
@@ -48,11 +52,11 @@ pub fn run(args: &CommonArgs, cmd: &str, cmd_args: &[&str]) -> Result<Option<Out
     // Intentional two-space gap from the beginning to make it visually
     // distinct from the program's logging.
     for line in stderr.lines() {
-      writeln!(std::io::stderr(), "  [{}/STDERR]: {}", cmd, line)?;
+      writeln!(std::io::stderr(), "  {}", line)?;
     }
 
     for line in stdout.lines() {
-      writeln!(std::io::stdout(), "  [{}/STDOUT]: {}", cmd, line)?;
+      writeln!(std::io::stdout(), "  {}", line)?;
     }
   }
 
