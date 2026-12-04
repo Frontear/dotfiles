@@ -82,7 +82,34 @@ fn clean_generations(args: &CommonArgs) -> Result<()> {
 fn clean_store(args: &CommonArgs) -> Result<()> {
   info!("Cleaning up the Nix store");
 
-  utils::run(args, "nix-collect-garbage", &[ "-d" ])?;
+  if args.dry_run {
+    println!("$ nix-collect-garbage -d");
+
+    return Ok(());
+  }
+
+  let process = std::process::Command::new("nix-collect-garbage")
+    .arg("-d")
+    .output()?;
+
+  let report = str::from_utf8(&process.stderr)?
+    .lines()
+    .rev()
+    .find(|x| x.contains("store paths deleted"))
+    .context("Failed to parse 'store paths deleted' line from `nix-collect-garbage -d`")?
+    // Full line from Nix is formatted as follows:
+    //
+    // <num> store paths deleted, <size> freed
+    .split_once(", ")
+    .context("Failed to parse size line from `nix-collect-garbage -d`")?
+    .1
+    .strip_suffix(" freed")
+    .context("Failed to extract size from `nix-collect-garbage -d`")?
+    // The matches from before should already be removing all the
+    // surrounding whitespace, but just in case, let's do it explicitly.
+    .trim();
+
+  info!("Freed {}", report);
 
   return Ok(());
 }
