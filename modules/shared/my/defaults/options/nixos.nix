@@ -5,20 +5,18 @@
 }:
 let
   cfg = config.my.defaults;
-
-  mkUseOption = _: lib.mkOption {
-    default = cfg.enable;
-
-    type = with lib.types; bool;
-  };
 in {
   options = {
     my.defaults = {
       enable = lib.mkDefaultEnableOption "defaults";
+    } // (lib.genAttrs [
+      "useBootloader"
+      "useFilesystems"
+      "useKernel"
+    ] (_: lib.mkOption {
+      default = cfg.enable;
 
-      useBootloader = mkUseOption {};
-      useFilesystems = mkUseOption {};
-      useKernel = mkUseOption {};
-    };
+      type = with lib.types; bool;
+    }));
   };
 }
