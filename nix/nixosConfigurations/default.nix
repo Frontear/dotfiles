@@ -33,6 +33,12 @@ in {
           ../../hosts/framework-13-pro
         ];
       }
+      {
+        hostName = "VM-3DT4F02";
+        modules = [
+          ../../hosts/qemu-vm
+        ];
+      }
     ];
   };
 }
