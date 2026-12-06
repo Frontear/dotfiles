@@ -13,14 +13,6 @@ in {
   flake = {
     nixosConfigurations = lib.mkNixOSConfigurations "x86_64-linux" [
       {
-        hostName = "LAPTOP-3DT4F02";
-        modules = [
-          "${nixos-hardware}/framework/13-inch/intel-core-ultra-series3"
-
-          ../../hosts/framework-13-pro
-        ];
-      }
-      {
         hostName = "ISO-3DT4F02";
         modules = [
           ../../hosts/iso
@@ -32,6 +24,14 @@ in {
               lib.flakes.stripSystem "x86_64-linux" inputs.nixos-facter;
           };
         };
+      }
+      {
+        hostName = "LAPTOP-3DT4F02";
+        modules = [
+          "${nixos-hardware}/framework/13-inch/intel-core-ultra-series3"
+
+          ../../hosts/framework-13-pro
+        ];
       }
     ];
   };
