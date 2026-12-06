@@ -47,5 +47,10 @@
       rsync
       gparted
     ]);
+
+    # Having Zram on the live ISO causes `nixos-facter` to detect the
+    # `/dev/zram` device and report it in the `facter.json`. Having this on
+    # in the live ISO also just doesn't really make any sense anyways.
+    zramSwap.enable = lib.mkForce false;
   };
 }
