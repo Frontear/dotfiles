@@ -32,7 +32,7 @@ in {
           DefaultDependencies = "no";
 
           RequiresMountsFor = [
-            (builtins.dirOf "/sysroot/${path.dst}")
+            (dirOf "/sysroot/${path.dst}")
             "/sysroot/${path.src}"
           ];
 

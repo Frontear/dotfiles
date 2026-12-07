@@ -12,7 +12,7 @@ in {
     # is a bind-mount. As an alternative, persist the entire directory
     # around the file instead.
     my.persist.directories = [{
-      path = builtins.dirOf cfg.history.path;
+      path = dirOf cfg.history.path;
       unique = false;
     }];
 
