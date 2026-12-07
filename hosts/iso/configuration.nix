@@ -1,6 +1,7 @@
 {
   inputs,
   modulesPath,
+  config,
   lib,
   pkgs,
   ...
@@ -27,6 +28,9 @@
     services.displayManager.autoLogin.enable = true;
 
     environment.systemPackages = [
+      (inputs.disko.packages.disko.override {
+        nix = config.nix.package;
+      })
       inputs.nixos-facter.packages.nixos-facter
     ];
 

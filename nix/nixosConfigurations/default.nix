@@ -20,6 +20,8 @@ in {
 
         specialArgs = {
           inputs = {
+            disko =
+              lib.flakes.stripSystem "x86_64-linux" inputs.disko;
             nixos-facter =
               lib.flakes.stripSystem "x86_64-linux" inputs.nixos-facter;
           };

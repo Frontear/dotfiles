@@ -3,6 +3,12 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
+    disko = {
+      url = "github:nix-community/disko";
+
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
 
@@ -19,6 +25,7 @@
       url = "github:nix-community/nixos-facter";
 
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.disko.follows = "disko";
     };
 
     nixos-hardware = {
@@ -36,8 +43,8 @@
     stylix = {
       url = "github:nix-community/stylix";
 
-      inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
