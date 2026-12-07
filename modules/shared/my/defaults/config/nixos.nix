@@ -38,7 +38,7 @@ in {
         "/boot" = {
           device = "/dev/disk/by-partlabel/boot";
           fsType = "vfat";
-          options = [ "noatime" "fmask=0022" "dmask=0022" ];
+          options = [ "noatime" "fmask=0077" "dmask=0077" ];
         };
 
         "/nix" = {
