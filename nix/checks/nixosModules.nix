@@ -25,6 +25,14 @@ let
         imports = [
           self.nixosModules.default
         ];
+
+        config = {
+          # The default boot loader module sets up Lanzaboote.
+          # That makes zero sense in a VM.
+          my.defaults = {
+            useBootloader = false;
+          };
+        };
       };
 
       hostPkgs = pkgs;

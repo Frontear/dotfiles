@@ -2,11 +2,7 @@
   name = "shared/my.persist";
 
   nodes.machine = { config, lib, ... }: {
-    my.defaults.enable = false;
-
     my.persist = {
-      enable = true;
-
       directories = [{
         path = "/foo";
         unique = false;
