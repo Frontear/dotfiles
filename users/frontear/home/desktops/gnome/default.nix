@@ -41,6 +41,12 @@ in {
           enabled = true;
         };
 
+        "org/gnome/shell/app-switcher" = {
+          # Alt+Tab will only switch apps within the same workspace, and
+          # won't fling me into different workspaces, which is super unnatural.
+          current-workspace-only = true;
+        };
+
         # Grab my location automatically for weather
         "org/gnome/shell/weather" = {
           automatic-location = true;
