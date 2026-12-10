@@ -211,10 +211,10 @@
   }
   {
     arch = "linux-x64";
-    hash = "sha256-nwps6giU4qTxuVroR0iLUP9yBn9eUcV0QyEhe2Uuff8=";
+    hash = "sha256-xsf1orRQzfv0UvHsj8rcYQZVxuuuJyPb117BRMrDRWw=";
     name = "debugpy";
     publisher = "ms-python";
-    version = "2026.7.13161007";
+    version = "2026.7.13341010";
   }
   {
     arch = "";
