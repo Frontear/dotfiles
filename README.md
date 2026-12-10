@@ -22,13 +22,13 @@ Declarative and reproducible configuration for my systems, powered by NixOS ‚ùÑÔ
 3. Remount the `/mnt` partition to increase the `tmpfs` size:
 
     ```console
-    $ mount -o remount,size=1G /mnt
+    $ sudo mount -o remount,size=1G /mnt
     ```
 
 4. Install configuration to target root in `/mnt`:
 
    ```console
-   $ nixos-install --flake "github:Frontear/dotfiles#<HOST>" --no-channel-copy --no-root-password
+   $ sudo nixos-install --flake "github:Frontear/dotfiles#<HOST>" --no-channel-copy --no-root-password
    ```
 
    You can now exit the Live ISO, but don't boot into the system just yet.
