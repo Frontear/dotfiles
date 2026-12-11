@@ -5,7 +5,9 @@
 }:
 let
   inherit (inputs)
+    disko
     home-manager
+    lanzaboote
     nix-index-database
     stylix
     ;
@@ -19,7 +21,10 @@ in {
           inherit inputs;
         })
 
+        disko.nixosModules.default
         home-manager.nixosModules.default
+        lanzaboote.nixosModules.default
+
         ../../users
       ];
 

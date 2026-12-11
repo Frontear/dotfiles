@@ -46,20 +46,27 @@ in {
 
     # Kill the `systemd-machine-id-commit` service, introduced in systemd 256.7.
     #
-    # This service detects when `/etc/machine-id` seems to be in danger of being
-    # lost, and attempts to persist it to a writable medium. I don't know the
-    # details of what it considers "a writable medium", however we do know that
-    # our setup causes this unit to fire.
+    # This service is to ensure `/etc/machine-id` is only created after the
+    # first boot is completed. During boot up, systemd writes "uninitialized"
+    # to `/etc/machine-id` on the root, which in our case is a `tmpfs`. It then
+    # writes a real ID to `/run/machine-id` and bind mounts it over the path
+    # `/etc/machine-id`. Once the first boot is fully completed, this service
+    # fires and commits the ID to `/etc/machine-id`, removing the bind mount.
     #
-    # In our case, choosing to persist `/etc/machine-id` (default behaviour)
-    # causes this service to think our file is at risk of disappearing, and as
-    # a result, tries to persist it. However, it cannot determine a place to
-    # save it, which causes the service to fail.
+    # Originally I had suppressed these units in both the initrd and system,
+    # because they conflicted with our bind mount setup. systemd would fire
+    # this service because `/etc/machine-id` was a bind-mount to the persist
+    # volume, which confused it. By adding `ConditionFirstBoot`, systemd
+    # prevents this service from firing, which avoids the issue.
     #
-    # This doesn't matter at all for our setup because we have the confidence
-    # in knowing the file is safe. If for some reason it's not, then that was a
-    # conscious decision by the user and they can handle the problems with it.
-    boot.initrd.systemd.suppressedUnits = [ "systemd-machine-id-commit.service" ];
-    systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+    # Why have this service fire at all? I'd like for systemd to actually
+    # commit the file from `/run/machine-id` to the actual `/etc/machine-id`
+    # path, which can then be gracefully copied. If it remains a bind mount,
+    # then if the bind mount goes down we lose the machine-id.
+    systemd.services."systemd-machine-id-commit" = {
+      unitConfig = {
+        ConditionFirstBoot = true;
+      };
+    };
   };
 }

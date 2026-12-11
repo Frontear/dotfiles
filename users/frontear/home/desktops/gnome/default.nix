@@ -7,14 +7,16 @@ let
   cfg = config.my.desktops.gnome;
 in {
   imports = [
+    ./extensions
     ./stylix
   ];
 
   config = lib.mkIf cfg.enable {
     my.programs = {
-      microsoft-edge.enable = true;
       legcord.enable = true;
       libreoffice.enable = true;
+      microsoft-edge.enable = true;
+      parsec.enable = true;
     };
 
     programs.obs-studio.enable = true;
@@ -37,6 +39,12 @@ in {
         # Allow GNOME to get my location
         "org/gnome/system/location" = {
           enabled = true;
+        };
+
+        "org/gnome/shell/app-switcher" = {
+          # Alt+Tab will only switch apps within the same workspace, and
+          # won't fling me into different workspaces, which is super unnatural.
+          current-workspace-only = true;
         };
 
         # Grab my location automatically for weather
@@ -78,5 +86,15 @@ in {
         };
       };
     };
+
+    # The order here is very Windows-inspired.
+    gtk.gtk3.bookmarks = [
+      "file://${config.home.homeDirectory}/Desktop"
+      "file://${config.home.homeDirectory}/Downloads"
+      "file://${config.home.homeDirectory}/Documents"
+      "file://${config.home.homeDirectory}/Pictures"
+      "file://${config.home.homeDirectory}/Music"
+      "file://${config.home.homeDirectory}/Videos"
+    ];
   };
 }

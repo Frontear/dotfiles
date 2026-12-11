@@ -39,7 +39,7 @@ in {
           Type = "oneshot";
 
           ExecStart = "${lib.getExe' pkgs.util-linux "mount"}"
-            + " -o 'remount,x-gvfs-hide' '${path.dst}'";
+            + " -o 'remount,bind,x-gvfs-hide' '${path.dst}'";
         };
 
         requiredBy = [ "local-fs-pre.target" ];

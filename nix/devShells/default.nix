@@ -13,8 +13,7 @@
         self'.packages
         |> lib.attrVals [
           "nix-benchmark"
-          "nixos-clean"
-          "nixos-rollback"
+          "nixos-utils"
           "update-dotfiles"
         ];
     };
