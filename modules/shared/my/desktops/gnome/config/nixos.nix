@@ -32,9 +32,16 @@ in {
       "NIXOS_OZONE_WL" = 1;
     };
 
-    environment.gnome.excludePackages = with pkgs; [
-      epiphany
-    ];
+    environment = {
+      gnome.excludePackages = with pkgs; [
+        epiphany
+        gnome-system-monitor
+      ];
+
+      systemPackages = with pkgs; [
+        mission-center # More functional alternative to GNOME system monitor
+      ];
+    };
 
 
     services.printing.enable = true;
