@@ -6,6 +6,10 @@
 }:
 let
   cfg = config.my.desktops.gnome;
+
+  # Apps that activate Caffeine
+  parsec = config.my.programs.parsec.enable;
+  virt-manager = config.my.programs.virt-manager.enable;
 in {
   config = lib.mkIf cfg.enable {
     my.desktops.gnome.extensions = with pkgs.gnomeExtensions; [
@@ -25,8 +29,9 @@ in {
           show-notifications = false;
 
           # TODO: populate with apps.
-          inhibit-apps = [
-          ];
+          inhibit-apps = []
+          ++ lib.optional parsec "parsecd.desktop"
+          ++ lib.optional virt-manager "virt-manager.desktop";
         };
       };
     };
