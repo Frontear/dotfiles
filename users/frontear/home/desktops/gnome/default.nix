@@ -77,6 +77,18 @@ in {
           name = "Open Console";
         };
 
+        # `switch-applications` doesn't let me switch between windows of the
+        # same app, so if I had two console windows, I couldn't Alt + Tab
+        # between them. Setting `switch-windows` makes that happen. It's also
+        # what windows does by default, which is what I'm used to.
+        "org/gnome/desktop/wm/keybindings" = {
+          switch-applications = [];
+          switch-applications-backward = [];
+
+          switch-windows = [ "<Alt>Tab" ];
+          switch-windows-backward = [ "<Shift><Alt>Tab" ];
+        };
+
         "org/gnome/shell" = {
           # Only show these apps on the dock
           favorite-apps = [
