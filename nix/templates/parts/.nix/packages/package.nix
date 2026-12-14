@@ -2,12 +2,14 @@
   lib,
   stdenv,
 }:
-stdenv.mkDerivation (finalAttrs: {
+let
+  srcRoot = ../../app;
+in stdenv.mkDerivation (finalAttrs: {
   pname = "app";
   version = "0.1.0";
 
   src = with lib.fileset; toSource {
-    root = ../../app;
+    root = srcRoot;
     fileset = unions [
     ];
   };

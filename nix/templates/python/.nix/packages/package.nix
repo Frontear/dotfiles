@@ -3,16 +3,17 @@
   python3Packages,
 }:
 let
-  meta = lib.importTOML ../../app/pyproject.toml;
+  srcRoot = ../../app;
+  manifest = (lib.importTOML (srcRoot + /pyproject.toml)).project;
 in python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "${meta.project.name}";
-  version = "${meta.project.version}";
+  pname = manifest.name;
+  inherit (manifest) version;
 
   src = with lib.fileset; toSource {
-    root = ../../app;
+    root = srcRoot;
     fileset = unions [
-      ../../app/src
-      ../../app/pyproject.toml
+      (srcRoot + /src)
+      (srcRoot + /pyproject.toml)
     ];
   };
 

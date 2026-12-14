@@ -3,21 +3,22 @@
   rustPlatform,
 }:
 let
-  meta = lib.importTOML ../../app/Cargo.toml;
+  srcRoot = ../../app;
+  manifest = (lib.importTOML (srcRoot + /Cargo.toml)).package;
 in rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "${meta.package.name}";
-  version = "${meta.package.version}";
+  pname = manifest.name;
+  inherit (manifest) version;
 
   src = with lib.fileset; toSource {
-    root = ../../app;
+    root = srcRoot;
     fileset = unions [
-      ../../app/src
-      ../../app/Cargo.lock
-      ../../app/Cargo.toml
+      (srcRoot + /src)
+      (srcRoot + /Cargo.lock)
+      (srcRoot + /Cargo.toml)
     ];
   };
 
-  cargoLock.lockFile = ../../app/Cargo.lock;
+  cargoLock.lockFile = srcRoot + /Cargo.lock;
 
   meta = with lib; {
     description = "App";
