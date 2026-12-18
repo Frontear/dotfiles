@@ -32,6 +32,7 @@
             karunamurti.haml
             mattn.lisp
             mechatroner.rainbow-csv
+            mesonbuild.mesonbuild
             ms-python.python
             ms-python.vscode-pylance
             ms-vscode.cmake-tools
