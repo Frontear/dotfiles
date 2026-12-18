@@ -183,10 +183,10 @@
   }
   {
     arch = "";
-    hash = "sha256-SvsGxQ1A1DUUcCv8vnTsYQ1NDpAODqzQfp0U9rRE8r0=";
+    hash = "sha256-HNRSuZDll8SnRKCRqOybVGhATCB+MdMNNgwaC4L6c/Q=";
     name = "io";
     publisher = "kennethceyer";
-    version = "0.0.3";
+    version = "0.1.0";
   }
   {
     arch = "";
@@ -211,10 +211,10 @@
   }
   {
     arch = "linux-x64";
-    hash = "sha256-nwps6giU4qTxuVroR0iLUP9yBn9eUcV0QyEhe2Uuff8=";
+    hash = "sha256-9hu1yhhtVvv5j5FXuQfVkR5C/494Wq1XQol3oqScFhQ=";
     name = "debugpy";
     publisher = "ms-python";
-    version = "2026.7.13161007";
+    version = "2026.7.13511009";
   }
   {
     arch = "";
@@ -267,10 +267,10 @@
   }
   {
     arch = "";
-    hash = "sha256-WBZLoVxd9vxzat1VAF6DWeyvBaTQDVxpshxaqAllEpM=";
+    hash = "sha256-kFMg1pc6oaPxDbDdane/i6AfdfjhrJ3sY9Ls8HKCeJc=";
     name = "code-spell-checker-canadian-english";
     publisher = "streetsidesoftware";
-    version = "2.0.3";
+    version = "2.0.4";
   }
   {
     arch = "";
