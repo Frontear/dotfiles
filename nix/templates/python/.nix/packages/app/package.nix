@@ -1,11 +1,11 @@
 {
   lib,
-  rustPlatform,
+  python3Packages,
 }:
 let
-  srcRoot = ../../app;
-  manifest = (lib.importTOML (srcRoot + /Cargo.toml)).package;
-in rustPlatform.buildRustPackage (finalAttrs: {
+  srcRoot = ../../../app;
+  manifest = (lib.importTOML (srcRoot + /pyproject.toml)).project;
+in python3Packages.buildPythonApplication (finalAttrs: {
   pname = manifest.name;
   inherit (manifest) version;
 
@@ -13,12 +13,18 @@ in rustPlatform.buildRustPackage (finalAttrs: {
     root = srcRoot;
     fileset = unions [
       (srcRoot + /src)
-      (srcRoot + /Cargo.lock)
-      (srcRoot + /Cargo.toml)
+      (srcRoot + /pyproject.toml)
     ];
   };
 
-  cargoLock.lockFile = srcRoot + /Cargo.lock;
+  pyproject = true;
+
+  build-system = with python3Packages; [
+    hatchling
+  ];
+
+  dependencies = with python3Packages; [
+  ];
 
   meta = with lib; {
     description = "App";
