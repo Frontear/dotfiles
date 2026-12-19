@@ -22,6 +22,7 @@
           ] ++ (with pkgs.vscode-extensions; [
             astro-build.astro-vscode
             bbenoist.nix
+            bradlc.vscode-tailwindcss
             codezombiech.gitignore
             dbaeumer.vscode-eslint
             editorconfig.editorconfig
