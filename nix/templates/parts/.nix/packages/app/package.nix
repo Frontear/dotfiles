@@ -3,7 +3,7 @@
   stdenv,
 }:
 let
-  srcRoot = ../../app;
+  srcRoot = ../../../app;
 in stdenv.mkDerivation (finalAttrs: {
   pname = "app";
   version = "0.1.0";

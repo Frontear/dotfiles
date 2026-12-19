@@ -2,7 +2,11 @@
   ...
 }:
 {
-  perSystem = { pkgs, ... }: {
-    packages.default = pkgs.callPackage ./package.nix {};
+  perSystem = { self', pkgs, ... }: {
+    packages = {
+      default = self'.packages.app;
+
+      app = pkgs.callPackage ./app/package.nix {};
+    };
   };
 }
