@@ -3,6 +3,7 @@
   stdenvNoCC,
 
   deadnix,
+  perl,
 }:
 stdenvNoCC.mkDerivation {
   pname = "flake-fmt";
@@ -18,6 +19,7 @@ stdenvNoCC.mkDerivation {
   env = {
     path = lib.makeBinPath [
       deadnix
+      perl
     ];
   };
 

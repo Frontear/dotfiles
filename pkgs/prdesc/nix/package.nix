@@ -2,7 +2,7 @@
   lib,
   python3Packages,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication {
   pname = "prdesc";
   version = "0.1.0";
 
@@ -32,4 +32,4 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
     mainProgram = "prdesc";
   };
-})
+}

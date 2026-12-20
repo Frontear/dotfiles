@@ -20,12 +20,16 @@ formatFile() {
   local file="$1"
 
   deadnix -LWqeh "$file"
-  # TODO: implement an actual formatting step
+
+  # Trims the final newline to match `.editorconfig` rules.
+  #
+  # from: https://stackoverflow.com/a/1654042
+  perl -pi -e 'chomp if eof' "$file"
 }
 
 for path in "${paths[@]}"; do
   if [ -d "$path" ]; then
-    for entry in $(find "$path" -name "*.nix" -print); do
+    for entry in $(find "$path" -type f -name "*.nix" -print); do
       formatFile "$entry"
     done
   elif [ -f "$path" ]; then
