@@ -23,6 +23,11 @@ in {
 
     dconf = {
       settings = {
+        # Disable the donation notification popup.
+        "org/gnome/settings-daemon/plugins/housekeeping" = {
+          donation-reminder-enabled = false;
+        };
+
         # Automatic brightness change causes flickering
         "org/gnome/settings-daemon/plugins/power" = {
           ambient-enabled = false;
