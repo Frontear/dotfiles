@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.my.programs.libreoffice;
+  cfg = config.programs.libreoffice;
 in {
   config = lib.mkIf cfg.enable {
     my.persist.directories = [{
@@ -15,13 +15,12 @@ in {
 
     fonts.fontconfig.enable = lib.mkDefault true;
 
-    home.packages = [
-      cfg.package
+    home.packages = with pkgs; [
+      # Microsoft fonts
+      corefonts
+      vista-fonts
 
-      pkgs.corefonts
-      pkgs.vista-fonts
-
-      (pkgs.hunspell.withDicts (dict: [
+      (hunspell.withDicts (dict: [
         dict.en_CA
         dict.en_US
       ]))

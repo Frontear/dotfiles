@@ -14,12 +14,14 @@ in {
   config = lib.mkIf cfg.enable {
     my.programs = {
       legcord.enable = true;
-      libreoffice.enable = true;
       microsoft-edge.enable = true;
       parsec.enable = true;
     };
 
-    programs.obs-studio.enable = true;
+    programs = {
+      libreoffice.enable = true;
+      obs-studio.enable = true;
+    };
 
     dconf = {
       settings = {
