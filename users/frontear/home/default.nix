@@ -37,6 +37,16 @@
         core.pager = "${lib.getExe pkgs.delta}";
         interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only";
         delta.line-numbers = true;
+
+        commit.template = "${pkgs.writeText ".gitmessage" ''
+
+          # feat:     something new has been added
+          # fix:      some kind of bugfix
+          # refactor: just moving around code, no API broken
+          # test:     something changed in the tests
+          # docs:     something changed in the documentation
+          # chore:    some non-code change, like updating `flake.lock`
+        ''}";
       };
     };
 
