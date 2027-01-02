@@ -34,5 +34,12 @@ in {
       "d /var/lib/libvirt/qemu/networks/autostart 0755  root root - -"
       "L+ /var/lib/libvirt/qemu/networks/autostart/default.xml - - - - /var/lib/libvirt/qemu/networks/default.xml"
     ];
+
+    # Expose DNS (port 53) and DHCP (port 67) to the interface, as this isn't
+    # done by default when using `nftables`.
+    networking.firewall.interfaces."virbr0" = lib.mkIf config.networking.nftables.enable {
+      allowedTCPPorts = [ 53 ];
+      allowedUDPPorts = [ 53 67 ];
+    };
   };
 }

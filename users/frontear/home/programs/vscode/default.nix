@@ -22,6 +22,7 @@
           ] ++ (with pkgs.vscode-extensions; [
             astro-build.astro-vscode
             bbenoist.nix
+            bradlc.vscode-tailwindcss
             codezombiech.gitignore
             dbaeumer.vscode-eslint
             editorconfig.editorconfig
@@ -32,6 +33,7 @@
             karunamurti.haml
             mattn.lisp
             mechatroner.rainbow-csv
+            mesonbuild.mesonbuild
             ms-python.python
             ms-python.vscode-pylance
             ms-vscode.cmake-tools

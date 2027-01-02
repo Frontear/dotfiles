@@ -13,7 +13,12 @@ def get_commit_type(c_title: str) -> COMMIT_TYPE:
   return {
     "feat!": COMMIT_TYPE.MAJOR,
     "feat": COMMIT_TYPE.MINOR,
-    "fix": COMMIT_TYPE.PATCH
+    "fix": COMMIT_TYPE.PATCH,
+    # TODO: better categorization?
+    "refactor": COMMIT_TYPE.PATCH,
+    "test": COMMIT_TYPE.PATCH,
+    "docs": COMMIT_TYPE.PATCH,
+    "chore": COMMIT_TYPE.PATCH,
   }[tag]
 
 def parse_commits() -> list[tuple[str, str]]:

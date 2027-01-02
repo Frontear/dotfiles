@@ -8,6 +8,13 @@
         '';
       };
 
+      c = {
+        path = ./c;
+        description = ''
+          An opinionated C template.
+        '';
+      };
+
       python = {
         path = ./python;
         description = ''

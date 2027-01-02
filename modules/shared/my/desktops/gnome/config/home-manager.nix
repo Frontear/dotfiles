@@ -48,7 +48,9 @@ in {
       };
     };
 
-    home.packages = cfg.extensions;
+    home.packages = [
+      pkgs.wl-clipboard
+    ] ++ cfg.extensions;
 
     # Prevent the GNOME initial setup screen from ever appearing.
     xdg.configFile."gnome-initial-setup-done".text = ''

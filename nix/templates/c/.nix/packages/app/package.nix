@@ -1,29 +1,29 @@
 {
   lib,
-  python3Packages,
+  stdenv,
+
+  meson,
+  ninja,
 }:
 let
-  srcRoot = ../../app;
-  manifest = (lib.importTOML (srcRoot + /pyproject.toml)).project;
-in python3Packages.buildPythonApplication (finalAttrs: {
-  pname = manifest.name;
-  inherit (manifest) version;
+  srcRoot = ../../../app;
+in stdenv.mkDerivation (finalAttrs: {
+  pname = "app";
+  version = "0.1.0";
 
   src = with lib.fileset; toSource {
     root = srcRoot;
     fileset = unions [
+      (srcRoot + /include)
+      (srcRoot + /lib)
       (srcRoot + /src)
-      (srcRoot + /pyproject.toml)
+      (srcRoot + /meson.build)
     ];
   };
 
-  pyproject = true;
-
-  build-system = with python3Packages; [
-    hatchling
-  ];
-
-  dependencies = with python3Packages; [
+  nativeBuildInputs = [
+    meson
+    ninja
   ];
 
   meta = with lib; {

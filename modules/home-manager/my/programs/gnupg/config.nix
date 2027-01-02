@@ -47,7 +47,10 @@ in {
       enable = true;
       enableSshSupport = lib.mkIf (cfg.agent.sshKeys != []) true;
 
-      pinentry.package = pkgs.pinentry-tty;
+      pinentry.package = lib.getAttr cfg.pinentryType {
+        "dumb" = pkgs.pinentry-tty;
+        "gnome" = pkgs.pinentry-gnome3;
+      };
     };
   };
 }
