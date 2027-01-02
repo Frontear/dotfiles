@@ -13,6 +13,8 @@ in {
 
   config = lib.mkIf cfg.enable {
     my.programs = {
+      gnupg.pinentryType = "gnome";
+
       legcord.enable = true;
       microsoft-edge.enable = true;
       parsec.enable = true;

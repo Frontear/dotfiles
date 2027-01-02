@@ -22,6 +22,15 @@
           type = options.services.gpg-agent.sshKeys.type;
         };
       };
+
+      pinentryType = lib.mkOption {
+        default = "dumb";
+
+        type = with lib.types; enum [
+          "dumb"
+          "gnome"
+        ];
+      };
     };
   };
 }
